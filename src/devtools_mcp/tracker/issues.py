@@ -2,7 +2,7 @@
 
 The remote issue body is generated from the task: description, the acceptance
 criteria as a checklist, and a back-reference footer. One external ref per
-(task, provider) — the external_refs primary key.
+(task, provider), the external_refs primary key.
 """
 
 from __future__ import annotations

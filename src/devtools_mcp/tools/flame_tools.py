@@ -1,10 +1,10 @@
-"""Flame-graph tool: devtools_flamegraph — render any sampling run as a graph.
+"""Flame-graph tool: devtools_flamegraph, render any sampling run as a graph.
 
 Works on any stored run whose backend provides a `stacks` builder (dtrace
 profile, perf record, ETW cpu, JVM jfr/asprof, CDB stacks).
 
 Two output formats:
-- "text" (default): bounded ASCII flame-tree + hotspot table — what agents read.
+- "text" (default): bounded ASCII flame-tree + hotspot table, what agents read.
 - "data": folded stacks as JSON ({stack: str, count: int}[]) for GUI renderers
   (e.g. an ImPlot flame chart in the desktop GUI).
 
@@ -42,8 +42,8 @@ async def devtools_flamegraph(
     Args:
         run_id: A run from devtools_run with stacks (e.g. dtrace profile, perf
             record, etw cpu, jvm jfr/asprof, cdb stacks).
-        fmt: "text" (default) — ASCII flame tree + hotspot table for agent
-            consumption; "data" — folded stacks as JSON array of
+        fmt: "text" (default), ASCII flame tree + hotspot table for agent
+            consumption; "data", folded stacks as JSON array of
             {stack: string, count: int} for GUI/ImPlot rendering.
         min_pct: (text only) Prune tree branches below this % of total samples
             (default 0.5).
@@ -64,7 +64,7 @@ async def devtools_flamegraph(
 
     if backend.stacks is None:
         return (
-            f"{run.suite}:{run.tool} does not produce stacks — no flame graph. "
+            f"{run.suite}:{run.tool} does not produce stacks. No flame graph. "
             "Stacks come from dtrace profile, perf record, etw cpu, jvm jfr/asprof, or cdb stacks."
         )
 
@@ -84,12 +84,12 @@ async def devtools_flamegraph(
         kept = normalised[:_MAX_DATA_STACKS]
         payload = [{"stack": ";".join(s.frames), "count": s.weight} for s in kept]
         note = (
-            f" (top {_MAX_DATA_STACKS:,} by weight; {total - _MAX_DATA_STACKS:,} lighter stacks omitted — "
+            f" (top {_MAX_DATA_STACKS:,} by weight; {total - _MAX_DATA_STACKS:,} lighter stacks omitted, "
             "open the dashboard for the full flame graph)"
             if total > _MAX_DATA_STACKS
             else ""
         )
-        header = f"Folded stack data — {run.suite}:{run.tool} · {len(payload):,} stacks{note} · run `{run_id}`\n\n"
+        header = f"Folded stack data, {run.suite}:{run.tool} · {len(payload):,} stacks{note} · run `{run_id}`\n\n"
         return header + json.dumps(payload)
 
     # fmt == "text"
@@ -97,7 +97,7 @@ async def devtools_flamegraph(
     total = tree.total_weight
 
     parts = [
-        f"**Flame graph — {run.suite}:{run.tool}** · {total:,} samples · run `{run_id}`",
+        f"**Flame graph, {run.suite}:{run.tool}** · {total:,} samples · run `{run_id}`",
         "",
         f"**Hottest functions (top {top_n}):**",
         top_table(tree, top_n),
